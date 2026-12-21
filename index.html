@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黃寓琮 | BV7SV 個人數位名片與作品集</title>
+  <!-- 載入 Tailwind CSS 與 Google Fonts (Inter + Noto Sans TC) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 雙主題色彩系統變數與平滑過渡 */
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-card: rgba(30, 41, 59, 0.78);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-secondary: #10b981;
+      --border-color: rgba(148, 163, 184, 0.22);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --header-bg: rgba(11, 17, 32, 0.88);
+    }
+
+    body.light-mode {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent-secondary: #059669;
+      --border-color: rgba(15, 23, 42, 0.16);
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --header-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .theme-subcard {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-btn {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-muted { color: var(--text-secondary); }
+    .text-accent { color: var(--accent); }
+    .text-emerald-accent { color: var(--accent-secondary); }
+
+    /* CW 紅色指示燈閃爍效果 */
+    .cw-led {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #475569;
+      display: inline-block;
+      transition: background-color 0.05s, box-shadow 0.05s;
+    }
+    .cw-led.active {
+      background-color: #ef4444;
+      box-shadow: 0 0 14px #ef4444, 0 0 24px #ef4444;
+    }
+
+    /* 打字機游標閃爍 */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.85s infinite;
+      margin-left: 2px;
+      color: var(--accent);
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* 全螢幕簡報模式控制 */
+    body.presentation-mode {
+      overflow: hidden;
+    }
+    body.presentation-mode #main-wrapper {
+      display: none;
+    }
+    #slide-deck {
+      display: none;
+    }
+    body.presentation-mode #slide-deck {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- 主頁面容器 -->
+  <div id="main-wrapper" class="min-h-screen flex flex-col">
+
+    <!-- 1. 頂部導覽與控制列 -->
+    <header class="theme-header sticky top-0 z-40 px-4 sm:px-8 py-3.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- 品牌與呼號徽章 -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-main">
+            黃寓琮
+          </span>
+          <span class="px-2.5 py-0.5 rounded-lg font-mono font-bold text-sm text-white bg-gradient-to-r from-sky-500 to-emerald-500 shadow-sm group-hover:scale-105 transition-transform">
+            BV7SV
+          </span>
+        </a>
+
+        <!-- 快速錨點導覽 -->
+        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
+          <a href="#skills" class="text-muted hover:text-accent transition-colors">跨域雷達與證照</a>
+          <a href="#simulator" class="text-muted hover:text-accent transition-colors">互動模擬沙盒</a>
+          <a href="#projects" class="text-muted hover:text-accent transition-colors">實務作品集</a>
+          <a href="#timeline" class="text-muted hover:text-accent transition-colors">成長里程碑</a>
+          <a href="#service" class="text-muted hover:text-accent transition-colors">公共安全</a>
+        </nav>
+
+        <!-- 主題與簡報模式按鈕 -->
+        <div class="flex items-center gap-2">
+          <button id="open-qsl-gen" class="theme-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="產生與 BV7SV 的專屬訪客 QSL 紀念卡">
+            <span>📇 簽到 QSL 卡</span>
+          </button>
+          <button id="theme-toggle" class="theme-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="切換投影機高對比亮色與深夜科技模式">
+            <span>☀️ 投影亮色</span>
+          </button>
+          <button id="slide-toggle" class="theme-btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-md">
+            <span>📽️ 簡報模式</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版次級快速導覽列 -->
+      <div class="flex md:hidden items-center justify-center gap-3.5 mt-2.5 pt-2 border-t border-slate-500/20 text-xs font-semibold overflow-x-auto">
+        <a href="#skills" class="text-muted hover:text-accent whitespace-nowrap">跨域雷達</a>
+        <a href="#simulator" class="text-muted hover:text-accent whitespace-nowrap">互動模擬器</a>
+        <a href="#projects" class="text-muted hover:text-accent whitespace-nowrap">作品集 (9)</a>
+        <a href="#timeline" class="text-muted hover:text-accent whitespace-nowrap">里程碑</a>
+        <a href="#service" class="text-muted hover:text-accent whitespace-nowrap">公共安全</a>
+      </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+      <!-- 2. 主視覺區 (Hero Section) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 左側個人介紹與數據 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-accent bg-sky-500/15 border border-sky-400/30">
+            <span>🎓 正修科技大學 資訊管理系</span>
+            <span>|</span>
+            <span>🛠️ 智慧創客中心管理人員</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-main">
+            你好，我是 <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-emerald-400">黃寓琮</span>
+          </h1>
+
+          <!-- 動態打字機副標題 -->
+          <div class="text-lg sm:text-2xl font-bold text-emerald-accent min-h-[2rem] flex items-center">
+            <span id="typing-text" class="typing-cursor"></span>
+          </div>
+
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            專注於前後端網頁系統開發、雲端無伺服器架構與創客機器人實作。同時具備初級救護技術員（EMT-1）證照、高雄市義消與業餘無線電操作員資格（呼號 <span class="font-mono font-bold text-accent">BV7SV</span>），致力於將資訊科技與硬體機電整合應用於校園服務與緊急應變。
+          </p>
+
+          <!-- 行動按鈕 -->
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#simulator" class="theme-btn-primary px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-lg">
+              🎮 啟動系統與機器人模擬器
+            </a>
+            <a href="#projects" class="theme-btn px-5 py-3 rounded-xl font-bold text-sm sm:text-base">
+              🚀 探索 9 項實作專案
+            </a>
+          </div>
+
+          <!-- 關鍵數據卡片 -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3">
+            <div class="theme-card rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="text-xl sm:text-2xl font-black text-accent">9+ 項</div>
+              <div class="text-xs sm:text-sm text-muted mt-1 font-medium">軟硬體整合專案</div>
+            </div>
+            <div class="theme-card rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="text-xl sm:text-2xl font-black text-emerald-accent">EMT-1</div>
+              <div class="text-xs sm:text-sm text-muted mt-1 font-medium">緊急救護與義消經歷</div>
+            </div>
+            <div class="theme-card rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="text-xl sm:text-2xl font-black font-mono text-accent">BV7SV</div>
+              <div class="text-xs sm:text-sm text-muted mt-1 font-medium">業餘無線電執照呼號</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側業餘無線電 QSL 與自訂 CW 發報互動卡片 -->
+        <div class="lg:col-span-5">
+          <div class="theme-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+            <!-- 裝飾光暈 -->
+            <div class="absolute -top-16 -right-16 w-40 h-40 bg-sky-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-dashed border-slate-500/30">
+              <div>
+                <div class="text-xs font-mono tracking-widest uppercase text-muted font-bold">AMATEUR RADIO CW KEYER</div>
+                <div class="text-2xl font-black font-mono text-accent mt-0.5">CALLSIGN: BV7SV</div>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg theme-subcard">
+                  <span id="cw-led" class="cw-led"></span>
+                  <span class="font-mono text-xs font-bold text-main">700Hz CW TX</span>
+                </div>
+                <span class="text-[11px] font-mono text-muted">QTH: 高雄三民 / 鳥松</span>
+              </div>
+            </div>
+
+            <!-- 電台參數精簡網格 -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs mb-4">
+              <div class="theme-subcard p-2.5 rounded-xl">
+                <span class="text-muted block">📻 收發機設備</span>
+                <strong class="text-main font-mono text-sm">IC-7410 / IC-52+</strong>
+              </div>
+              <div class="theme-subcard p-2.5 rounded-xl">
+                <span class="text-muted block">📡 天線與頻段</span>
+                <strong class="text-emerald-accent font-mono text-sm">CREATE 2*209A</strong>
+              </div>
+            </div>
+
+            <!-- 自訂發報內容輸入與快速預設 -->
+            <div class="space-y-2.5 mb-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <label for="cw-input" class="font-bold text-muted">輸入英文/數字即時轉譯發報：</label>
+                <span id="wpm-label" class="font-mono font-bold text-accent">18 WPM</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="cw-input" type="text" maxlength="18" value="BV7SV" placeholder="例如: CQ BV7SV 或 73" class="theme-subcard flex-1 px-3 py-2 rounded-xl font-mono text-sm font-bold uppercase text-main focus:outline-none focus:border-sky-400" />
+                <input id="wpm-slider" type="range" min="12" max="26" value="18" class="w-24 accent-sky-400 cursor-pointer" title="調整 CW 發報速度 (WPM)" />
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="cw-preset theme-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold" data-text="BV7SV">BV7SV</button>
+                <button type="button" class="cw-preset theme-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold" data-text="CQ DE BV7SV">CQ DE BV7SV</button>
+                <button type="button" class="cw-preset theme-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold" data-text="73 TU">73 TU</button>
+                <button type="button" class="cw-preset theme-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold" data-text="HELLO CSU">HELLO CSU</button>
+              </div>
+            </div>
+
+            <!-- 摩斯電碼視覺條 -->
+            <div class="theme-subcard rounded-xl p-3 mb-4 text-center min-h-[4.2rem] flex flex-col justify-center">
+              <div id="cw-active-char" class="text-[11px] font-mono uppercase tracking-wider text-emerald-accent font-bold mb-0.5">READY TO TRANSMIT</div>
+              <div id="morse-visual" class="font-mono text-base sm:text-lg font-bold tracking-[0.18em] text-accent break-all">
+                -... ...- --... ... ...-
+              </div>
+            </div>
+
+            <!-- 700Hz 發報控制鈕 -->
+            <div class="flex gap-2">
+              <button id="play-morse" class="theme-btn-primary flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.99]">
+                <span>🔊 發送 700Hz CW 電碼</span>
+              </button>
+              <button id="stop-morse" class="theme-btn px-3.5 py-3 rounded-xl font-bold text-sm hidden" title="停止發報">
+                ⏹️
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 跨域五維能力互動雷達圖與專業認證 -->
+      <section id="skills" class="space-y-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-main flex items-center gap-2.5">
+            <span>🧭 跨域五維能力互動雷達與專業認證</span>
+          </h2>
+          <p class="text-muted text-sm sm:text-base mt-1">點擊雷達圖上的任一能力維度或下方按鈕，即時切換檢視該領域的核心工具與實戰經歷</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 左側互動 SVG 五維雷達圖 -->
+          <div class="lg:col-span-5 theme-card rounded-3xl p-5 sm:p-6 flex flex-col items-center">
+            <div class="w-full max-w-[340px] aspect-square relative">
+              <svg id="radar-svg" viewBox="0 0 340 340" class="w-full h-full overflow-visible select-none"></svg>
+            </div>
+            <div class="flex flex-wrap justify-center gap-1.5 mt-2" id="radar-pills"></div>
+          </div>
+
+          <!-- 右側動態維度詳情檢視面板 -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="radar-detail-card" class="theme-card rounded-3xl p-6 sm:p-8 border-l-4 border-sky-400 transition-all">
+              <!-- 由 JS 動態渲染選中維度 -->
+            </div>
+
+            <!-- 專業證照快速總覽條 -->
+            <div class="theme-card rounded-2xl p-5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2.5">📜 已取得核心專業證照與認證</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="theme-subcard px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">🚑 初級救護技術員 (EMT-1)</span>
+                <span class="theme-subcard px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">📡 業餘無線電人員執照 (BV7SV)</span>
+                <span class="theme-subcard px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">💻 電腦軟體應用證照</span>
+                <span class="theme-subcard px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">📊 TQC Word / Excel / PPT</span>
+                <span class="theme-subcard px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold">🎬 Adobe Premiere 剪輯</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 系統與機器人互動模擬器 (Interactive Sandbox) -->
+      <section id="simulator" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">🎮 系統與機器人互動模擬沙盒</h2>
+            <p class="text-muted text-sm sm:text-base mt-1">親自操作我的三個代表性軟硬體專題核心邏輯：全向機器人運動學、KNN 空品推論與創客中心借還系統</p>
+          </div>
+
+          <!-- 模擬器分頁切換鈕 -->
+          <div class="flex flex-wrap gap-2" id="sim-tabs">
+            <button class="sim-tab theme-btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold" data-tab="robot">
+              🍂 1. 麥克納姆輪掃葉機器人
+            </button>
+            <button class="sim-tab theme-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold" data-tab="knn">
+              📊 2. AI PM2.5 KNN 預測器
+            </button>
+            <button class="sim-tab theme-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold" data-tab="checkout">
+              📦 3. 創客中心器材借還模擬
+            </button>
+          </div>
+        </div>
+
+        <!-- 模擬器 1：麥克納姆輪全向掃落葉機器人模擬器 -->
+        <div id="sim-panel-robot" class="sim-panel theme-card rounded-3xl p-5 sm:p-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Canvas 模擬場地 -->
+            <div class="lg:col-span-7 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-emerald-accent font-bold">● CHASSIS: MECANUM 4WD + 3-MODULE SWEEPER</span>
+                <span id="robot-telemetry" class="text-muted">狀態: 待命中 | 已收集落葉: 0 片</span>
+              </div>
+              <div class="theme-subcard rounded-2xl overflow-hidden relative aspect-[16/10] w-full">
+                <canvas id="robot-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+
+            <!-- 遙控器操作面板 -->
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-main">全向底盤與三模組清掃遙控器</h3>
+                <p class="text-xs text-muted mt-1">點擊方向鍵或按住操作，觀察麥克納姆輪四輪轉速向量與橫向平移清掃效果（支援鍵盤 WASD / Q E）。</p>
+              </div>
+
+              <!-- 九宮格全向控制盤 -->
+              <div class="grid grid-cols-3 gap-2.5 max-w-[280px] mx-auto">
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="rotL">↺ 逆時針</button>
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="fwd">⬆ 前進</button>
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="rotR">↻ 順時針</button>
+
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="left">⬅ 左平移</button>
+                <button id="robot-estop" class="bg-rose-600 hover:bg-rose-500 text-white py-3 rounded-xl font-black text-xs sm:text-sm shadow-md transition-all">🛑 E-STOP</button>
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="right">➡ 右平移</button>
+
+                <div></div>
+                <button class="robot-ctrl theme-btn py-3 rounded-xl font-bold text-xs sm:text-sm" data-cmd="bwd">⬇ 後退</button>
+                <div></div>
+              </div>
+
+              <!-- 機構開關與重置 -->
+              <div class="flex gap-2.5 pt-1">
+                <button id="toggle-sweeper" class="theme-btn-primary flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold">
+                  🌀 三模組掃葉機構：運轉中
+                </button>
+                <button id="reset-leaves" class="theme-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold">
+                  🍂 重置落葉
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模擬器 2：AI PM2.5 KNN 空氣品質即時推論模擬器 -->
+        <div id="sim-panel-knn" class="sim-panel hidden theme-card rounded-3xl p-5 sm:p-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- 左側環境參數滑桿 -->
+            <div class="lg:col-span-5 space-y-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-main">KNN 演算法即時環境推論</h3>
+                <p class="text-xs text-muted mt-1">拖動下方感測器數值滑桿，系統將即時計算標準化歐氏距離，比對高雄訓練集並預測空氣品質等級。</p>
+              </div>
+
+              <div class="theme-subcard p-4 rounded-2xl space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-main">🌫️ PM2.5 細懸浮微粒濃度</span>
+                    <span id="val-pm25" class="font-mono text-accent">28 μg/m³</span>
+                  </div>
+                  <input id="slider-pm25" type="range" min="5" max="95" value="28" class="w-full accent-sky-400 cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-main">🌡️ 環境氣溫 (Temperature)</span>
+                    <span id="val-temp" class="font-mono text-accent">27 °C</span>
+                  </div>
+                  <input id="slider-temp" type="range" min="14" max="38" value="27" class="w-full accent-sky-400 cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-main">💧 相對濕度 (Humidity)</span>
+                    <span id="val-hum" class="font-mono text-accent">68 %</span>
+                  </div>
+                  <input id="slider-hum" type="range" min="35" max="95" value="68" class="w-full accent-sky-400 cursor-pointer" />
+                </div>
+
+                <div class="flex items-center justify-between pt-2 border-t border-slate-500/20 text-xs">
+                  <span class="font-bold text-muted">KNN 鄰居數量 (K 值)：</span>
+                  <div class="flex gap-1.5">
+                    <button class="k-btn theme-btn px-2.5 py-1 rounded-lg font-mono font-bold" data-k="1">K=1</button>
+                    <button class="k-btn theme-btn-primary px-2.5 py-1 rounded-lg font-mono font-bold" data-k="3">K=3</button>
+                    <button class="k-btn theme-btn px-2.5 py-1 rounded-lg font-mono font-bold" data-k="5">K=5</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側推論結果與最近鄰居距離條 -->
+            <div class="lg:col-span-7 space-y-4">
+              <div id="knn-result-banner" class="theme-subcard rounded-2xl p-5 border-l-4 border-emerald-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-mono text-muted">KNN CLASSIFICATION RESULT</div>
+                  <div id="knn-status-text" class="text-xl sm:text-2xl font-black text-emerald-accent mt-0.5">普通 (Moderate)</div>
+                  <div id="knn-advice-text" class="text-xs sm:text-sm text-muted mt-1">一般民眾可正常戶外活動，極特殊敏感族群建議留意身體狀況。</div>
+                </div>
+                <div class="text-left sm:text-right font-mono">
+                  <div class="text-xs text-muted">模型參考誤差</div>
+                  <div class="text-sm font-bold text-accent">RMSE: 2.41</div>
+                </div>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-bold text-muted flex justify-between">
+                  <span>高雄測站樣本庫歐氏距離排序 (前 K 筆標示為投票鄰居)</span>
+                  <span class="font-mono">Euclidean Distance</span>
+                </div>
+                <div id="knn-neighbors-list" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模擬器 3：智慧創客中心器材借還快速模擬 -->
+        <div id="sim-panel-checkout" class="sim-panel hidden theme-card rounded-3xl p-5 sm:p-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 左側器材清單與即時借還 -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-main">智慧創客中心器材即時庫存盤點</h3>
+                <span class="text-xs font-mono text-emerald-accent font-bold">● GAS 雲端同步模擬中</span>
+              </div>
+              <div id="equip-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- 右側即時異動日誌 -->
+            <div class="lg:col-span-5 flex flex-col justify-between theme-subcard rounded-2xl p-4 space-y-3">
+              <div>
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-500/20">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-accent">📋 即時借還異動 Log</span>
+                  <button id="clear-equip-log" class="text-xs text-muted hover:text-main">清除紀錄</button>
+                </div>
+                <div id="equip-log" class="space-y-2 max-h-[240px] overflow-y-auto text-xs font-mono"></div>
+              </div>
+              <div class="text-[11px] text-muted bg-sky-500/10 border border-sky-400/20 rounded-xl p-2.5">
+                💡 實際系統結合 PHP + MySQL 與 Google Apps Script 雙軌備份，確保學生借用與設備維修狀態零遺漏。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 實務專題與競賽作品集 -->
+      <section id="projects" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-main">🚀 實務專題與競賽作品集</h2>
+            <p class="text-muted text-sm sm:text-base mt-1">點擊任意卡片上的「檢視技術架構」可查看系統設計細節與核心亮點</p>
+          </div>
+
+          <!-- 分類篩選按鈕列 -->
+          <div class="flex flex-wrap gap-2" id="filter-bar">
+            <button class="filter-btn theme-btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="all">
+              全部作品 (9)
+            </button>
+            <button class="filter-btn theme-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="web">
+              網頁與資訊系統 (4)
+            </button>
+            <button class="filter-btn theme-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="robot">
+              創客機器人與發明展 (4)
+            </button>
+            <button class="filter-btn theme-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold" data-filter="radio">
+              救護與無線電通訊 (1)
+            </button>
+          </div>
+        </div>
+
+        <!-- 專案卡片網格 -->
+        <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 6. 互動式成長里程碑時間軸 -->
+      <section id="timeline" class="space-y-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-main">📅 學習實踐與跨域成長里程碑</h2>
+          <p class="text-muted text-sm sm:text-base mt-1">點擊不同階段節點，檢視從全端系統建置、創客發明競賽到緊急救護的關鍵歷程</p>
+        </div>
+
+        <div class="theme-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- 時間軸節點按鈕列 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="timeline-nodes"></div>
+          <!-- 節點詳細內容 -->
+          <div id="timeline-detail" class="theme-subcard rounded-2xl p-5 sm:p-6 transition-all"></div>
+        </div>
+      </section>
+
+      <!-- 7. 校園服務與公共安全參與 -->
+      <section id="service" class="space-y-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-main">🛡️ 校園服務與公共安全參與</h2>
+          <p class="text-muted text-sm sm:text-base mt-1">在團隊協作與第一線應變中培養責任感與冷靜判斷力</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="theme-card rounded-2xl p-6 space-y-3">
+            <div class="text-3xl">🏫</div>
+            <h3 class="text-lg font-bold text-main">智慧創客中心管理與系務協作</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              擔任正修科技大學智慧創客中心主要學生管理人員，負責全國競賽規劃報名、器材盤點與維護管理；同時協助資管系與管理學院辦理招生與各項學術活動支援。
+            </p>
+          </div>
+
+          <div class="theme-card rounded-2xl p-6 space-y-3">
+            <div class="text-3xl">🚦</div>
+            <h3 class="text-lg font-bold text-main">大學交通服務隊哨手</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              參與學校交通服務隊擔任交通指揮哨手，於每日上下學尖峰時段維護師生通行安全，培養高度專注力、團隊默契與現場突發狀況應變能力。
+            </p>
+          </div>
+
+          <div class="theme-card rounded-2xl p-6 space-y-3">
+            <div class="text-3xl">🚑</div>
+            <h3 class="text-lg font-bold text-main">高雄市義消與 EMT-1 救護</h3>
+            <p class="text-muted text-sm leading-relaxed">
+              取得初級救護技術員（EMT-1）資格並投入高雄市義消服務，結合業餘無線電（<span class="font-mono font-bold text-accent">BV7SV</span>）緊急通訊知識，強化災害防救與緊急處置實務。
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. 頁尾 -->
+    <footer class="border-t border-slate-500/25 py-8 px-4 text-center text-xs sm:text-sm text-muted">
+      © 2026 黃寓琮 (BV7SV) | 正修科技大學資訊管理系 | 個人數位展示網頁
+    </footer>
+  </div>
+
+  <!-- 專案技術架構詳情 Modal 彈窗 -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="theme-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative border border-sky-400/50 shadow-2xl transform transition-all">
+      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full theme-subcard flex items-center justify-center text-xl font-bold text-muted hover:text-main" aria-label="關閉視窗">
+        &times;
+      </button>
+
+      <div id="modal-cat" class="text-xs font-extrabold uppercase tracking-wider text-emerald-accent mb-1"></div>
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-main mb-3 pr-8"></h3>
+      <p id="modal-desc" class="text-muted text-sm sm:text-base leading-relaxed mb-5"></p>
+
+      <div class="theme-subcard rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="text-sm font-bold text-accent flex items-center gap-1.5">
+          <span>🔧 技術架構與關鍵亮點</span>
+        </div>
+        <ul id="modal-bullets" class="list-disc pl-5 space-y-2 text-sm text-main leading-relaxed"></ul>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="modal-ok-btn" class="theme-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">
+          完成檢視
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 訪客 QSL 數位通聯紀念卡產生器 Modal -->
+  <div id="qsl-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="theme-card rounded-3xl max-w-lg w-full p-6 sm:p-7 relative border border-emerald-400/50 shadow-2xl space-y-5">
+      <button id="close-qsl-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full theme-subcard flex items-center justify-center text-xl font-bold text-muted hover:text-main">
+        &times;
+      </button>
+
+      <div>
+        <div class="text-xs font-mono font-bold text-emerald-accent uppercase">INTERACTIVE QSO / VISITOR CARD</div>
+        <h3 class="text-xl font-black text-main mt-0.5">📇 產生與 BV7SV 的專屬通聯紀念卡</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">您的姓名或無線電呼號</label>
+          <input id="visitor-name" type="text" maxlength="20" placeholder="例如: 王小明 / BV7XXX" class="theme-subcard w-full px-3 py-2 rounded-xl text-sm font-bold text-main focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">交流模式 / 訊號報告 (RST)</label>
+          <select id="visitor-mode" class="theme-subcard w-full px-3 py-2 rounded-xl text-sm font-bold text-main focus:outline-none">
+            <option value="CLASSROOM QSO | RST 599">課堂現場交流 (RST 599)</option>
+            <option value="VHF 144.680 MHz | RST 59">VHF 144.680 MHz (RST 59)</option>
+            <option value="CW 700Hz | RST 599">CW 摩斯電碼通聯 (RST 599)</option>
+            <option value="MAKER LAB | PROJECT">智慧創客中心專案交流</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 即時預覽的 QSL 卡片 -->
+      <div id="qsl-preview-box" class="rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-sky-950 to-emerald-950 text-white border border-sky-400/40 shadow-xl space-y-3">
+        <div class="flex justify-between items-start border-b border-white/15 pb-3">
+          <div>
+            <div class="text-[10px] font-mono tracking-widest text-sky-300">AMATEUR RADIO & MAKER QSL</div>
+            <div class="text-2xl font-black font-mono tracking-tight text-white">DE BV7SV · 黃寓琮</div>
+            <div class="text-xs text-slate-300">正修科技大學 資訊管理系 | 高雄 QTH</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 font-mono text-xs font-bold text-emerald-300">
+            73 & GL
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="bg-white/5 p-2.5 rounded-xl">
+            <span class="text-slate-400 block text-[10px]">TO STATION / VISITOR</span>
+            <strong id="qsl-card-to" class="text-sm text-sky-300">GUEST VISITOR</strong>
+          </div>
+          <div class="bg-white/5 p-2.5 rounded-xl">
+            <span class="text-slate-400 block text-[10px]">MODE & REPORT</span>
+            <strong id="qsl-card-mode" class="text-xs text-emerald-300">CLASSROOM QSO | RST 599</strong>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-[11px] font-mono text-slate-300 pt-1">
+          <span id="qsl-card-date">DATE: 2026-12-21</span>
+          <span>RIG: IC-7410 / IC-52+</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button id="download-qsl-btn" class="theme-btn-primary px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5">
+          <span>💾 下載 PNG 紀念卡</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全螢幕簡報模式 (Slide Mode) -->
+  <div id="slide-deck" class="fixed inset-0 z-50 flex-col justify-between p-6 sm:p-12" style="background-color: var(--bg-primary); color: var(--text-primary);">
+    <!-- 簡報頂部列 -->
+    <div class="flex items-center justify-between border-b border-slate-500/25 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-lg font-mono font-bold text-sm text-white bg-gradient-to-r from-sky-500 to-emerald-500">
+          BV7SV
+        </span>
+        <span class="font-bold text-base sm:text-lg text-main">黃寓琮 | 個人簡報展示</span>
+      </div>
+      <button id="exit-slide" class="theme-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+        ✕ 退出簡報模式 (ESC)
+      </button>
+    </div>
+
+    <!-- 簡報主投影片區 -->
+    <div id="slide-body" class="flex-1 flex flex-col justify-center max-w-4xl mx-auto w-full py-6"></div>
+
+    <!-- 簡報底部控制列 -->
+    <div class="flex items-center justify-between border-t border-slate-500/25 pt-4">
+      <div class="flex items-center gap-3">
+        <span id="slide-counter" class="font-mono font-bold text-base sm:text-lg text-accent">1 / 5</span>
+        <span class="hidden sm:inline text-xs text-muted">提示：可使用鍵盤 ← / → 方向鍵或空白鍵切換投影片</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="prev-slide" class="theme-btn px-4 py-2.5 rounded-xl text-sm font-bold">
+          ⬅ 上一頁
+        </button>
+        <button id="next-slide" class="theme-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">
+          下一頁 ➡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 動態打字機副標題輪播
+    // ==========================================
+    const roles = [
+      "全端網頁與雲端系統開發者",
+      "創客機器人與機電整合實作者",
+      "EMT-1 救護技術員 & 高雄市義消",
+      "業餘無線電操作員 (呼號 BV7SV)"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typing-text");
+
+    function runTypewriter() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let delay = isDeleting ? 45 : 95;
+      if (!isDeleting && charIdx === currentRole.length) {
+        delay = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        delay = 350;
+      }
+      setTimeout(runTypewriter, delay);
+    }
+    runTypewriter();
+
+    // ==========================================
+    // 2. 雙主題一鍵切換 (深夜科技 / 投影亮色)
+    // ==========================================
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      themeToggleBtn.innerHTML = isLight ? "<span>🌙 深夜科技</span>" : "<span>☀️ 投影亮色</span>";
+      drawRadarChart();
+    });
+
+    // ==========================================
+    // 3. 自訂 700Hz 摩斯電碼發報機與即時翻譯器
+    // ==========================================
+    const fullMorseMap = {
+      'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+      'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+      'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+      'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+      'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',
+      '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+      '8': '---..', '9': '----.', '/': '-..-.', '?': '..--..'
+    };
+
+    const cwInput = document.getElementById("cw-input");
+    const wpmSlider = document.getElementById("wpm-slider");
+    const wpmLabel = document.getElementById("wpm-label");
+    const morseVisual = document.getElementById("morse-visual");
+    const cwActiveChar = document.getElementById("cw-active-char");
+    const playMorseBtn = document.getElementById("play-morse");
+    const stopMorseBtn = document.getElementById("stop-morse");
+    const cwLed = document.getElementById("cw-led");
+
+    let isTransmitting = false;
+    let abortTx = false;
+
+    function textToMorseString(str) {
+      return str.toUpperCase().split('').map(ch => {
+        if (ch === ' ') return '/';
+        return fullMorseMap[ch] || '';
+      }).filter(Boolean).join(' ');
+    }
+
+    function updateMorsePreview() {
+      const val = cwInput.value.trim() || "BV7SV";
+      morseVisual.textContent = textToMorseString(val) || "...";
+    }
+
+    cwInput.addEventListener("input", updateMorsePreview);
+    wpmSlider.addEventListener("input", () => {
+      wpmLabel.textContent = `${wpmSlider.value} WPM`;
+    });
+
+    document.querySelectorAll(".cw-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        cwInput.value = btn.dataset.text;
+        updateMorsePreview();
+      });
+    });
+
+    stopMorseBtn.addEventListener("click", () => {
+      abortTx = true;
+    });
+
+    playMorseBtn.addEventListener("click", async () => {
+      if (isTransmitting) return;
+      const rawText = (cwInput.value.trim() || "BV7SV").toUpperCase();
+      isTransmitting = true;
+      abortTx = false;
+
+      playMorseBtn.classList.add("opacity-75");
+      playMorseBtn.innerHTML = "<span>📡 正在發報 CW 訊號...</span>";
+      stopMorseBtn.classList.remove("hidden");
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContextClass();
+        const wpm = parseInt(wpmSlider.value, 10) || 18;
+        const dotTime = 1.2 / wpm; // PARIS 標準公式
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        async function transmitTone(durationSec) {
+          if (abortTx) return;
+          const osc = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(700, audioCtx.currentTime);
+
+          gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.26, audioCtx.currentTime + 0.008);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec);
+
+          osc.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+
+          cwLed.classList.add("active");
+          osc.start();
+          await sleep(durationSec * 1000);
+          osc.stop();
+          cwLed.classList.remove("active");
+        }
+
+        for (let i = 0; i < rawText.length; i++) {
+          if (abortTx) break;
+          const ch = rawText[i];
+          if (ch === ' ') {
+            cwActiveChar.textContent = "WORD SPACE";
+            await sleep(dotTime * 4 * 1000);
+            continue;
+          }
+          const seq = fullMorseMap[ch];
+          if (!seq) continue;
+
+          cwActiveChar.textContent = `TX CHAR: [ ${ch} ]  →  ${seq}`;
+          for (let j = 0; j < seq.length; j++) {
+            if (abortTx) break;
+            const sym = seq[j];
+            await transmitTone(sym === '.' ? dotTime : dotTime * 3);
+            await sleep(dotTime * 1000);
+          }
+          await sleep(dotTime * 2 * 1000);
+        }
+      } catch (err) {
+        console.error("CW TX Error:", err);
+      } finally {
+        cwLed.classList.remove("active");
+        cwActiveChar.textContent = abortTx ? "TRANSMISSION STOPPED" : "TX COMPLETE (73)";
+        playMorseBtn.classList.remove("opacity-75");
+        playMorseBtn.innerHTML = "<span>🔊 發送 700Hz CW 電碼</span>";
+        stopMorseBtn.classList.add("hidden");
+        isTransmitting = false;
+      }
+    });
+
+    // ==========================================
+    // 4. 跨域五維能力互動雷達圖
+    // ==========================================
+    const radarDimensions = [
+      {
+        label: "全端網頁與雲端",
+        short: "網頁與雲端",
+        score: 94,
+        color: "#38bdf8",
+        icon: "🌐",
+        summary: "熟悉 HTML5 / CSS3 / JavaScript、PHP、MySQL 與 Node.js，擅長運用 Google Apps Script 建構無伺服器資料庫與自動化系統。",
+        tags: ["HTML5 / CSS3 / JS", "PHP & MySQL", "Node.js / Express", "Google Apps Script", "Firebase"],
+        highlight: "代表實績：智慧創客中心器材借用與維修管理系統、多樓層條碼 POS 庫存系統"
+      },
+      {
+        label: "創客機器人機電",
+        short: "機器人機電",
+        score: 92,
+        color: "#10b981",
+        icon: "🤖",
+        summary: "擔任智慧創客中心管理人員，具備機構設計、Makeblock MakeX / NovaPi 控制、感測器整合與麥克納姆輪全向底盤實作經驗。",
+        tags: ["Makeblock MakeX", "NovaPi 控制器", "麥克納姆輪底盤", "機構組裝", "感測器馬達控制"],
+        highlight: "代表實績：校園自動掃落葉機器人、長照型居家夾娃娃機、桌球撿球收納機器人"
+      },
+      {
+        label: "AI 與資料建模",
+        short: "AI 資料建模",
+        score: 86,
+        color: "#a855f7",
+        icon: "🧠",
+        summary: "具備機器學習演算法實作（KNN、迴歸分析、特徵標準化與 MAE/RMSE 評估）及 AI 影像辨識、OCR 自動化資料處理能力。",
+        tags: ["KNN 演算法實作", "AI OCR 日誌辨識", "電腦視覺辨識", "特徵標準化", "模型誤差評估"],
+        highlight: "代表實績：AI 空氣品質 PM2.5 預測平台、AI 輔助 OCR 無線電通聯日誌工具"
+      },
+      {
+        label: "緊急救護與義消",
+        short: "救護與義消",
+        score: 90,
+        color: "#f43f5e",
+        icon: "🚑",
+        summary: "持有初級救護技術員（EMT-1）證照並擔任高雄市義消與大學交通服務隊哨手，具備高壓現場冷靜判斷與緊急處置執行力。",
+        tags: ["EMT-1 救護技術員", "高雄市義消", "災害防救應變", "交通指揮哨手", "團隊危機協作"],
+        highlight: "代表實績：高雄市義消救護協勤、校園尖峰交通維護、第一線傷病患初步處置"
+      },
+      {
+        label: "業餘無線電通訊",
+        short: "無線電通訊",
+        score: 91,
+        color: "#f59e0b",
+        icon: "📡",
+        summary: "持有國家業餘無線電人員執照（呼號 BV7SV），熟悉 HF/VHF/UHF 收發機操作、天線架設、CW 摩斯電碼及斷網緊急備援通訊。",
+        tags: ["呼號 BV7SV", "ICOM IC-7410", "IC-52 PLUS", "CREATE 2*209A", "野戰架台與 QSO"],
+        highlight: "代表實績：高雄野戰架台通聯測試、國道即時資訊守聽、數位 QSL 與日誌自動化"
+      }
+    ];
+
+    let activeRadarIdx = 0;
+
+    function selectRadarDimension(idx) {
+      activeRadarIdx = idx;
+      const d = radarDimensions[idx];
+      const detailCard = document.getElementById("radar-detail-card");
+      detailCard.style.borderLeftColor = d.color;
+      detailCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">${d.icon}</span>
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-muted font-bold">COMPETENCY DIMENSION 0${idx + 1}</div>
+              <h3 class="text-xl sm:text-2xl font-black text-main">${d.label}</h3>
+            </div>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-2xl theme-subcard font-mono font-black text-lg" style="color: ${d.color}">
+            ${d.score}%
+          </div>
+        </div>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mb-4">${d.summary}</p>
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${d.tags.map(t => `<span class="theme-subcard px-3 py-1 rounded-lg text-xs font-bold text-main">${t}</span>`).join("")}
+        </div>
+        <div class="theme-subcard rounded-xl p-3 text-xs sm:text-sm font-semibold text-accent">
+          ⭐ ${d.highlight}
+        </div>
+      `;
+
+      // 更新按鈕狀態
+      document.querySelectorAll(".radar-pill-btn").forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.remove("theme-btn");
+          btn.classList.add("theme-btn-primary");
+        } else {
+          btn.classList.remove("theme-btn-primary");
+          btn.classList.add("theme-btn");
+        }
+      });
+
+      drawRadarChart();
+    }
+
+    function drawRadarChart() {
+      const svg = document.getElementById("radar-svg");
+      const cx = 170, cy = 170, maxR = 110;
+      const total = radarDimensions.length;
+      const isLight = document.body.classList.contains("light-mode");
+      const gridStroke = isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(148, 163, 184, 0.22)";
+      const labelFill = isLight ? "#0f172a" : "#f8fafc";
+
+      let html = "";
+
+      // 繪製 4 層同心五邊形網格
+      [0.25, 0.5, 0.75, 1].forEach(level => {
+        const pts = [];
+        for (let i = 0; i < total; i++) {
+          const angle = (Math.PI * 2 * i) / total - Math.PI / 2;
+          const r = maxR * level;
+          pts.push(`${cx + r * Math.cos(angle)},${cy + r * Math.sin(angle)}`);
+        }
+        html += `<polygon points="${pts.join(" ")}" fill="none" stroke="${gridStroke}" stroke-width="1.2" />`;
+      });
+
+      // 繪製軸線與標籤
+      const dataPts = [];
+      radarDimensions.forEach((dim, i) => {
+        const angle = (Math.PI * 2 * i) / total - Math.PI / 2;
+        const xEnd = cx + maxR * Math.cos(angle);
+        const yEnd = cy + maxR * Math.sin(angle);
+        html += `<line x1="${cx}" y1="${cy}" x2="${xEnd}" y2="${yEnd}" stroke="${gridStroke}" stroke-width="1.2" />`;
+
+        const rVal = (dim.score / 100) * maxR;
+        dataPts.push({
+          x: cx + rVal * Math.cos(angle),
+          y: cy + rVal * Math.sin(angle)
+        });
+
+        // 外圍可點擊文字標籤
+        const lx = cx + (maxR + 30) * Math.cos(angle);
+        const ly = cy + (maxR + 26) * Math.sin(angle);
+        const isSelected = i === activeRadarIdx;
+        html += `
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle"
+            fill="${isSelected ? dim.color : labelFill}"
+            font-size="${isSelected ? '13' : '11.5'}"
+            font-weight="${isSelected ? '800' : '600'}"
+            style="cursor: pointer;"
+            onclick="selectRadarDimension(${i})">
+            ${dim.short}
+          </text>
+        `;
+      });
+
+      // 繪製能力多邊形面積
+      const polyStr = dataPts.map(p => `${p.x},${p.y}`).join(" ");
+      html += `
+        <polygon points="${polyStr}" fill="rgba(56, 189, 248, 0.24)" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" />
+      `;
+
+      // 繪製互動頂點圓圈
+      dataPts.forEach((p, i) => {
+        const dim = radarDimensions[i];
+        const isSelected = i === activeRadarIdx;
+        html += `
+          <circle cx="${p.x}" cy="${p.y}" r="${isSelected ? 8 : 5.5}"
+            fill="${dim.color}" stroke="#ffffff" stroke-width="2"
+            style="cursor: pointer; transition: all 0.2s;"
+            onclick="selectRadarDimension(${i})" />
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // 初始化雷達圖按鈕與預設選中第一項
+    const radarPillsContainer = document.getElementById("radar-pills");
+    radarDimensions.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "radar-pill-btn theme-btn px-2.5 py-1 rounded-lg text-xs font-bold";
+      btn.textContent = `${d.icon} ${d.short}`;
+      btn.addEventListener("click", () => selectRadarDimension(idx));
+      radarPillsContainer.appendChild(btn);
+    });
+    selectRadarDimension(0);
+
+    // ==========================================
+    // 5. 系統與機器人互動模擬器 (3 大分頁沙盒)
+    // ==========================================
+    document.querySelectorAll(".sim-tab").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".sim-tab").forEach(b => {
+          b.classList.remove("theme-btn-primary");
+          b.classList.add("theme-btn");
+        });
+        tabBtn.classList.remove("theme-btn");
+        tabBtn.classList.add("theme-btn-primary");
+
+        document.querySelectorAll(".sim-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`sim-panel-${tabBtn.dataset.tab}`).classList.remove("hidden");
+        if (tabBtn.dataset.tab === "robot") resizeRobotCanvas();
+      });
+    });
+
+    // --- 模擬器 A：麥克納姆輪全向掃落葉機器人 ---
+    const robotCanvas = document.getElementById("robot-canvas");
+    const rCtx = robotCanvas.getContext("2d");
+    const telemetryEl = document.getElementById("robot-telemetry");
+
+    let robotState = {
+      x: 240,
+      y: 150,
+      angle: 0,
+      vx: 0,
+      vy: 0,
+      omega: 0,
+      sweeperOn: true,
+      estop: false,
+      collected: 0,
+      wheelDirs: [0, 0, 0, 0] // FL, FR, RL, RR
+    };
+
+    let leaves = [];
+
+    function spawnLeaves(count = 22) {
+      leaves = [];
+      const w = robotCanvas.width || 520;
+      const h = robotCanvas.height || 320;
+      for (let i = 0; i < count; i++) {
+        leaves.push({
+          x: 35 + Math.random() * (w - 70),
+          y: 35 + Math.random() * (h - 70),
+          rot: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.4 ? "#f59e0b" : "#d97706"
+        });
+      }
+      robotState.collected = 0;
+    }
+
+    function resizeRobotCanvas() {
+      const rect = robotCanvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        robotCanvas.width = rect.width;
+        robotCanvas.height = rect.height;
+        robotState.x = Math.min(Math.max(45, robotState.x), robotCanvas.width - 45);
+        robotState.y = Math.min(Math.max(45, robotState.y), robotCanvas.height - 45);
+      }
+    }
+
+    function setRobotCommand(cmd) {
+      if (robotState.estop) {
+        robotState.estop = false;
+      }
+      const spd = 2.6;
+      const rotSpd = 0.045;
+      switch (cmd) {
+        case "fwd":
+          robotState.vx = 0; robotState.vy = -spd; robotState.omega = 0;
+          robotState.wheelDirs = [1, 1, 1, 1];
+          break;
+        case "bwd":
+          robotState.vx = 0; robotState.vy = spd; robotState.omega = 0;
+          robotState.wheelDirs = [-1, -1, -1, -1];
+          break;
+        case "left":
+          robotState.vx = -spd; robotState.vy = 0; robotState.omega = 0;
+          robotState.wheelDirs = [-1, 1, 1, -1]; // 麥克納姆輪左平移運動學
+          break;
+        case "right":
+          robotState.vx = spd; robotState.vy = 0; robotState.omega = 0;
+          robotState.wheelDirs = [1, -1, -1, 1]; // 麥克納姆輪右平移運動學
+          break;
+        case "rotL":
+          robotState.vx = 0; robotState.vy = 0; robotState.omega = -rotSpd;
+          robotState.wheelDirs = [-1, 1, -1, 1];
+          break;
+        case "rotR":
+          robotState.vx = 0; robotState.vy = 0; robotState.omega = rotSpd;
+          robotState.wheelDirs = [1, -1, 1, -1];
+          break;
+        default:
+          robotState.vx = 0; robotState.vy = 0; robotState.omega = 0;
+          robotState.wheelDirs = [0, 0, 0, 0];
+      }
+    }
+
+    document.querySelectorAll(".robot-ctrl").forEach(btn => {
+      const cmd = btn.dataset.cmd;
+      btn.addEventListener("mousedown", () => setRobotCommand(cmd));
+      btn.addEventListener("touchstart", (e) => { e.preventDefault(); setRobotCommand(cmd); });
+      btn.addEventListener("mouseup", () => setRobotCommand("stop"));
+      btn.addEventListener("mouseleave", () => setRobotCommand("stop"));
+      btn.addEventListener("touchend", () => setRobotCommand("stop"));
+    });
+
+    document.getElementById("robot-estop").addEventListener("click", () => {
+      robotState.estop = true;
+      robotState.vx = 0;
+      robotState.vy = 0;
+      robotState.omega = 0;
+      robotState.sweeperOn = false;
+      robotState.wheelDirs = [0, 0, 0, 0];
+      const swBtn = document.getElementById("toggle-sweeper");
+      swBtn.textContent = "🛑 三模組掃葉機構：E-STOP 鎖定";
+      swBtn.classList.remove("theme-btn-primary");
+      swBtn.classList.add("theme-btn");
+    });
+
+    document.getElementById("toggle-sweeper").addEventListener("click", function () {
+      robotState.estop = false;
+      robotState.sweeperOn = !robotState.sweeperOn;
+      if (robotState.sweeperOn) {
+        this.textContent = "🌀 三模組掃葉機構：運轉中";
+        this.classList.remove("theme-btn");
+        this.classList.add("theme-btn-primary");
+      } else {
+        this.textContent = "⏸️ 三模組掃葉機構：已關閉";
+        this.classList.remove("theme-btn-primary");
+        this.classList.add("theme-btn");
+      }
+    });
+
+    document.getElementById("reset-leaves").addEventListener("click", () => {
+      spawnLeaves(22);
+    });
+
+    function animateRobot() {
+      const w = robotCanvas.width;
+      const h = robotCanvas.height;
+      if (w > 0 && h > 0) {
+        // 更新位置與角度（依車體座標系轉換至世界座標）
+        const cosA = Math.cos(robotState.angle);
+        const sinA = Math.sin(robotState.angle);
+        const worldVx = robotState.vx * cosA - robotState.vy * sinA;
+        const worldVy = robotState.vx * sinA + robotState.vy * cosA;
+
+        robotState.x = Math.min(Math.max(40, robotState.x + worldVx), w - 40);
+        robotState.y = Math.min(Math.max(40, robotState.y + worldVy), h - 40);
+        robotState.angle += robotState.omega;
+
+        // 清除畫布並繪製校園地磚網格
+        rCtx.clearRect(0, 0, w, h);
+        rCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        rCtx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 32) {
+          rCtx.beginPath(); rCtx.moveTo(gx, 0); rCtx.lineTo(gx, h); rCtx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 32) {
+          rCtx.beginPath(); rCtx.moveTo(0, gy); rCtx.lineTo(w, gy); rCtx.stroke();
+        }
+
+        // 繪製並偵測收集落葉
+        const sweeperX = robotState.x + Math.sin(robotState.angle) * 26;
+        const sweeperY = robotState.y - Math.cos(robotState.angle) * 26;
+
+        leaves = leaves.filter(leaf => {
+          const dist = Math.hypot(leaf.x - sweeperX, leaf.y - sweeperY);
+          if (robotState.sweeperOn && dist < 28) {
+            robotState.collected++;
+            return false;
+          }
+          rCtx.save();
+          rCtx.translate(leaf.x, leaf.y);
+          rCtx.rotate(leaf.rot);
+          rCtx.fillStyle = leaf.color;
+          rCtx.beginPath();
+          rCtx.ellipse(0, 0, 7, 3.5, 0, 0, Math.PI * 2);
+          rCtx.fill();
+          rCtx.restore();
+          return true;
+        });
+
+        if (leaves.length === 0) spawnLeaves(22);
+
+        // 繪製麥克納姆輪掃葉機器人
+        rCtx.save();
+        rCtx.translate(robotState.x, robotState.y);
+        rCtx.rotate(robotState.angle);
+
+        // 三模組前置掃葉刷盤
+        if (robotState.sweeperOn) {
+          const spin = Date.now() * 0.015;
+          [-18, 0, 18].forEach((offsetX, idx) => {
+            rCtx.save();
+            rCtx.translate(offsetX, -28);
+            rCtx.rotate(spin * (idx % 2 === 0 ? 1 : -1));
+            rCtx.strokeStyle = "#10b981";
+            rCtx.lineWidth = 2;
+            rCtx.beginPath();
+            rCtx.moveTo(-8, 0); rCtx.lineTo(8, 0);
+            rCtx.moveTo(0, -8); rCtx.lineTo(0, 8);
+            rCtx.stroke();
+            rCtx.restore();
+          });
+        }
+
+        // 鋁合金車體底盤
+        rCtx.fillStyle = robotState.estop ? "#be123c" : "#1e293b";
+        rCtx.strokeStyle = robotState.estop ? "#fda4af" : "#38bdf8";
+        rCtx.lineWidth = 2.5;
+        rCtx.beginPath();
+        rCtx.roundRect(-22, -24, 44, 48, 8);
+        rCtx.fill();
+        rCtx.stroke();
+
+        // 車頭方向指示箭頭
+        rCtx.fillStyle = "#38bdf8";
+        rCtx.beginPath();
+        rCtx.moveTo(0, -16);
+        rCtx.lineTo(-7, -5);
+        rCtx.lineTo(7, -5);
+        rCtx.closePath();
+        rCtx.fill();
+
+        // 四顆麥克納姆輪與轉向向量
+        const wheelPositions = [
+          { x: -26, y: -15, dir: robotState.wheelDirs[0] },
+          { x: 26, y: -15, dir: robotState.wheelDirs[1] },
+          { x: -26, y: 15, dir: robotState.wheelDirs[2] },
+          { x: 26, y: 15, dir: robotState.wheelDirs[3] }
+        ];
+        wheelPositions.forEach(wp => {
+          rCtx.fillStyle = wp.dir === 0 ? "#64748b" : (wp.dir > 0 ? "#10b981" : "#f59e0b");
+          rCtx.fillRect(wp.x - 4, wp.y - 8, 8, 16);
+        });
+
+        rCtx.restore();
+
+        const statusStr = robotState.estop
+          ? "🛑 E-STOP 緊急停止"
+          : (robotState.vx !== 0 || robotState.vy !== 0 || robotState.omega !== 0 ? "▶ 全向移動中" : "● 待命中");
+        telemetryEl.textContent = `狀態: ${statusStr} | 已收集落葉: ${robotState.collected} 片`;
+      }
+      requestAnimationFrame(animateRobot);
+    }
+
+    window.addEventListener("resize", resizeRobotCanvas);
+    setTimeout(() => {
+      resizeRobotCanvas();
+      spawnLeaves(22);
+      animateRobot();
+    }, 100);
+
+    // --- 模擬器 B：AI PM2.5 KNN 即時推論 ---
+    const trainingNodes = [
+      { station: "高雄三民測站 #1", pm25: 14, temp: 24, hum: 62, label: "良好" },
+      { station: "高雄鳥松測站 #2", pm25: 18, temp: 26, hum: 65, label: "良好" },
+      { station: "高雄鳳山測站 #3", pm25: 29, temp: 28, hum: 70, label: "普通" },
+      { station: "高雄左營測站 #4", pm25: 36, temp: 30, hum: 72, label: "普通" },
+      { station: "高雄前鎮測站 #5", pm25: 58, temp: 32, hum: 78, label: "對敏感族群不健康" },
+      { station: "高雄小港測站 #6", pm25: 74, temp: 34, hum: 80, label: "對敏感族群不健康" }
+    ];
+
+    let knnK = 3;
+    const sliderPm25 = document.getElementById("slider-pm25");
+    const sliderTemp = document.getElementById("slider-temp");
+    const sliderHum = document.getElementById("slider-hum");
+
+    function updateKnnSimulation() {
+      const pm = parseFloat(sliderPm25.value);
+      const tp = parseFloat(sliderTemp.value);
+      const hm = parseFloat(sliderHum.value);
+
+      document.getElementById("val-pm25").textContent = `${pm} μg/m³`;
+      document.getElementById("val-temp").textContent = `${tp} °C`;
+      document.getElementById("val-hum").textContent = `${hm} %`;
+
+      // 特徵標準化範圍計算歐氏距離
+      const scored = trainingNodes.map(node => {
+        const dPm = (pm - node.pm25) / 90;
+        const dTp = (tp - node.temp) / 24;
+        const dHm = (hm - node.hum) / 60;
+        const dist = Math.sqrt(dPm * dPm + dTp * dTp + dHm * dHm);
+        return { ...node, dist };
+      }).sort((a, b) => a.dist - b.dist);
+
+      const topK = scored.slice(0, knnK);
+      const votes = {};
+      topK.forEach(item => { votes[item.label] = (votes[item.label] || 0) + 1; });
+      const predicted = Object.keys(votes).reduce((a, b) => votes[a] >= votes[b] ? a : b);
+
+      const banner = document.getElementById("knn-result-banner");
+      const statusText = document.getElementById("knn-status-text");
+      const adviceText = document.getElementById("knn-advice-text");
+
+      if (predicted === "良好") {
+        banner.style.borderLeftColor = "#10b981";
+        statusText.className = "text-xl sm:text-2xl font-black text-emerald-accent mt-0.5";
+        statusText.textContent = "良好 (Good · AQI 綠色等級)";
+        adviceText.textContent = "空氣品質清新，適合全校師生進行戶外運動與無線電野戰架台活動。";
+      } else if (predicted === "普通") {
+        banner.style.borderLeftColor = "#f59e0b";
+        statusText.className = "text-xl sm:text-2xl font-black text-amber-400 mt-0.5";
+        statusText.textContent = "普通 (Moderate · AQI 黃色等級)";
+        adviceText.textContent = "空氣品質尚可，一般民眾可正常活動，極敏感族群建議減少劇烈戶外運動。";
+      } else {
+        banner.style.borderLeftColor = "#f43f5e";
+        statusText.className = "text-xl sm:text-2xl font-black text-rose-400 mt-0.5";
+        statusText.textContent = "對敏感族群不健康 (AQI 橘色警戒)";
+        adviceText.textContent = "建議過敏與呼吸道敏感族群佩戴口罩並減少長時間戶外暴露。";
+      }
+
+      const listEl = document.getElementById("knn-neighbors-list");
+      listEl.innerHTML = scored.map((item, idx) => {
+        const isNeighbor = idx < knnK;
+        const barWidth = Math.max(8, Math.min(100, Math.round((1 - Math.min(item.dist, 1)) * 100)));
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs p-2 rounded-xl ${isNeighbor ? 'bg-sky-500/15 border border-sky-400/35' : 'opacity-65'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-bold ${isNeighbor ? 'text-accent' : 'text-muted'}">${isNeighbor ? '★鄰居' : `#${idx + 1}`}</span>
+              <span class="font-bold text-main truncate">${item.station}</span>
+              <span class="text-[11px] text-muted hidden sm:inline">(PM2.5: ${item.pm25})</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="w-16 sm:w-24 h-2 rounded-full bg-slate-700 overflow-hidden">
+                <div class="h-full bg-sky-400" style="width: ${barWidth}%"></div>
+              </div>
+              <span class="font-mono font-bold text-main w-12 text-right">${item.dist.toFixed(3)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    [sliderPm25, sliderTemp, sliderHum].forEach(sl => sl.addEventListener("input", updateKnnSimulation));
+    document.querySelectorAll(".k-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".k-btn").forEach(b => {
+          b.classList.remove("theme-btn-primary");
+          b.classList.add("theme-btn");
+        });
+        btn.classList.remove("theme-btn");
+        btn.classList.add("theme-btn-primary");
+        knnK = parseInt(btn.dataset.k, 10);
+        updateKnnSimulation();
+      });
+    });
+    updateKnnSimulation();
+
+    // --- 模擬器 C：智慧創客中心器材借還快速模擬 ---
+    const makerEquipment = [
+      { id: "MK-01", name: "Makeblock MakeX 機器人競賽套件", total: 4, available: 3 },
+      { id: "NP-02", name: "NovaPi 智慧主控器與感測模組包", total: 6, available: 5 },
+      { id: "MC-03", name: "麥克納姆輪全向底盤開發組", total: 2, available: 2 },
+      { id: "RF-04", name: "ICOM IC-52 PLUS 雙頻手持對講機", total: 3, available: 2 }
+    ];
+
+    const equipLogs = [
+      "[13:40] 系統初始化完成，已與 Google Apps Script 試算表同步。"
+    ];
+
+    function renderEquipmentSim() {
+      const container = document.getElementById("equip-list");
+      container.innerHTML = makerEquipment.map((eq, idx) => `
+        <div class="theme-subcard rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold text-accent">${eq.id}</span>
+              <span class="font-bold text-sm text-main">${eq.name}</span>
+            </div>
+            <div class="text-xs text-muted mt-0.5">
+              可借用數量：<strong class="${eq.available > 0 ? 'text-emerald-accent' : 'text-rose-400'} font-mono">${eq.available}</strong> / ${eq.total} 組
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="checkoutEquip(${idx}, -1)" ${eq.available === 0 ? 'disabled' : ''} class="theme-btn-primary px-3 py-1.5 rounded-lg text-xs font-bold disabled:opacity-40">
+              借出
+            </button>
+            <button onclick="checkoutEquip(${idx}, 1)" ${eq.available === eq.total ? 'disabled' : ''} class="theme-btn px-3 py-1.5 rounded-lg text-xs font-bold disabled:opacity-40">
+              歸還
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const logEl = document.getElementById("equip-log");
+      logEl.innerHTML = equipLogs.map(entry => `<div class="p-2 rounded-lg bg-black/20 text-main">${entry}</div>`).join("");
+    }
+
+    window.checkoutEquip = function (idx, delta) {
+      const eq = makerEquipment[idx];
+      const nextVal = eq.available + delta;
+      if (nextVal < 0 || nextVal > eq.total) return;
+      eq.available = nextVal;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      const action = delta < 0 ? "📤 借出登記" : "📥 歸還入庫";
+      equipLogs.unshift(`[${timeStr}] ${action}：${eq.id} (${eq.name}) → 剩餘 ${eq.available} 組`);
+      renderEquipmentSim();
+    };
+
+    document.getElementById("clear-equip-log").addEventListener("click", () => {
+      equipLogs.length = 0;
+      equipLogs.push("[LOG] 異動檢視視窗已清空。");
+      renderEquipmentSim();
+    });
+    renderEquipmentSim();
+
+    // ==========================================
+    // 6. 互動式成長里程碑時間軸
+    // ==========================================
+    const milestones = [
+      {
+        period: "2024 基礎奠基",
+        title: "取得 EMT-1 證照與投入校園服務",
+        badge: "緊急救護 × 校園安全",
+        desc: "考取初級救護技術員（EMT-1）證照並加入高雄市義消與正修科技大學交通服務隊擔任哨手，同步開始在智慧創客中心參與硬體與軟體實作。",
+        achievements: ["初級救護技術員 (EMT-1) 專業認證", "高雄市義消與學校交通服務隊執勤", "智慧創客中心器材管理數位化起步"]
+      },
+      {
+        period: "2025 跨域突破",
+        title: "全端系統建置、發明展與無線電執照",
+        badge: "系統架構 × 發明競賽 × BV7SV",
+        desc: "完成智慧創客中心借用與維修管理系統、多樓層條碼 POS 系統；考取業餘無線電執照（BV7SV）；參與高雄發明展與綠點子國際發明暨設計競賽。",
+        achievements: ["取得國家業餘無線電執照 (呼號 BV7SV)", "綠點子國際發明暨設計競賽 & TAIROA 參賽", "大專校院資訊應用服務創新競賽專案實作"]
+      },
+      {
+        period: "2026 整合深化",
+        title: "AI 演算法應用與畢業專題實踐",
+        badge: "畢業專題 × AI OCR × 國際視野",
+        desc: "主導校園自動掃落葉機器人畢業專題（麥克納姆輪全向底盤），開發 AI PM2.5 預測系統與 AI OCR 無線電通聯日誌工具，並完成美國與日本海外文化技術見學。",
+        achievements: ["麥克納姆輪校園自動掃落葉機器人原型", "AI 輔助 OCR 無線電 QSO 日誌自動化工具", "美日跨文化視野拓展與軟硬體整合深化"]
+      },
+      {
+        period: "2027 職涯啟航",
+        title: "邁向半導體與科技產業自動化實習",
+        badge: "產業實習 × 工程實務",
+        desc: "結合資訊管理系統開發、機電硬體維護與高壓緊急應變特質，目標投入半導體設備與智慧製造領域實習，創造實質工程價值。",
+        achievements: ["軟硬體整合與自動化設備維護實務", "雲端數據分析與異常排除能力應用", "持續精進工業物聯網與 AI 工程技術"]
+      }
+    ];
+
+    let activeMilestoneIdx = 1;
+
+    function renderTimeline(idx) {
+      activeMilestoneIdx = idx;
+      const nodesContainer = document.getElementById("timeline-nodes");
+      nodesContainer.innerHTML = milestones.map((m, i) => `
+        <button onclick="renderTimeline(${i})" class="${i === idx ? 'theme-btn-primary' : 'theme-btn'} p-3.5 rounded-2xl text-left transition-all">
+          <div class="text-xs font-mono opacity-85">${m.period}</div>
+          <div class="font-extrabold text-sm mt-0.5 truncate">${m.badge}</div>
+        </button>
+      `).join("");
+
+      const current = milestones[idx];
+      document.getElementById("timeline-detail").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-accent">${current.period} · ${current.badge}</span>
+            <h3 class="text-xl font-black text-main mt-0.5">${current.title}</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-accent">STAGE 0${idx + 1} / 04</span>
+        </div>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mb-4">${current.desc}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${current.achievements.map(a => `
+            <div class="theme-card rounded-xl p-3 text-xs sm:text-sm font-bold text-main flex items-center gap-2">
+              <span class="text-emerald-accent">✔</span>
+              <span>${a}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+    renderTimeline(1);
+
+    // ==========================================
+    // 7. 訪客 QSL 數位通聯紀念卡產生器
+    // ==========================================
+    const qslModal = document.getElementById("qsl-modal");
+    const visitorNameInput = document.getElementById("visitor-name");
+    const visitorModeSelect = document.getElementById("visitor-mode");
+
+    function updateQslCardPreview() {
+      const nameVal = visitorNameInput.value.trim().toUpperCase() || "GUEST VISITOR";
+      document.getElementById("qsl-card-to").textContent = nameVal;
+      document.getElementById("qsl-card-mode").textContent = visitorModeSelect.value;
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("qsl-card-date").textContent = `DATE: ${today}`;
+    }
+
+    document.getElementById("open-qsl-gen").addEventListener("click", () => {
+      updateQslCardPreview();
+      qslModal.classList.remove("hidden");
+      qslModal.classList.add("flex");
+    });
+
+    document.getElementById("close-qsl-modal").addEventListener("click", () => {
+      qslModal.classList.add("hidden");
+      qslModal.classList.remove("flex");
+    });
+
+    qslModal.addEventListener("click", (e) => {
+      if (e.target === qslModal) {
+        qslModal.classList.add("hidden");
+        qslModal.classList.remove("flex");
+      }
+    });
+
+    visitorNameInput.addEventListener("input", updateQslCardPreview);
+    visitorModeSelect.addEventListener("change", updateQslCardPreview);
+
+    document.getElementById("download-qsl-btn").addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 420;
+      const ctx = canvas.getContext("2d");
+
+      // 背景漸層
+      const grad = ctx.createLinearGradient(0, 0, 720, 420);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.5, "#0c4a6e");
+      grad.addColorStop(1, "#064e3b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 420);
+
+      // 外框
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, 684, 384);
+
+      // 文字內容
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "bold 16px monospace";
+      ctx.fillText("AMATEUR RADIO & MAKER DIGITAL QSL CARD", 44, 62);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 42px sans-serif";
+      ctx.fillText("DE BV7SV · 黃寓琮", 44, 115);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("正修科技大學 資訊管理系 | 智慧創客中心 | 高雄 QTH", 44, 152);
+
+      // 資訊方塊
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(44, 185, 632, 130);
+
+      const toName = visitorNameInput.value.trim().toUpperCase() || "GUEST VISITOR";
+      const modeStr = visitorModeSelect.value;
+      const dateStr = new Date().toISOString().split("T")[0];
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 14px monospace";
+      ctx.fillText("CONFIRMING QSO / VISIT WITH:", 66, 218);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 28px monospace";
+      ctx.fillText(toName, 66, 255);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(`MODE: ${modeStr}   |   DATE: ${dateStr}`, 66, 294);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 16px monospace";
+      ctx.fillText("RIG: ICOM IC-7410 / IC-52 PLUS   |   73 & BEST REGARDS", 44, 368);
+
+      const link = document.createElement("a");
+      link.download = `BV7SV_QSL_${toName.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    // ==========================================
+    // 8. 9 項實務專題與競賽作品集 + Modal 詳情
+    // ==========================================
+    const projectsData = [
+      {
+        title: "智慧創客中心器材借用與維修管理系統",
+        cat: "web",
+        catLabel: "網頁與資訊系統",
+        icon: "📦",
+        desc: "為正修科技大學智慧創客中心打造的數位化器材借還與設備維護追蹤平台。",
+        bullets: [
+          "採用 HTML5 / CSS3 / JavaScript / PHP / MySQL / Google Apps Script 雙軌資料架構",
+          "整合人員權限分級、器材借用狀態即時追蹤與故障報修維護紀錄",
+          "大幅減少傳統紙本登記誤差，提升創客中心設備周轉與盤點效率"
+        ]
+      },
+      {
+        title: "校園自動掃落葉機器人（畢業專題）",
+        cat: "robot",
+        catLabel: "創客機器人與發明展",
+        icon: "🍂",
+        desc: "針對校園大面積落葉清掃需求設計的全向移動清掃機器人原型。",
+        bullets: [
+          "採用高剛性鋁合金骨架與麥克納姆輪（Mecanum Wheel）全向移動底盤",
+          "設計三模組連動清掃機構，提升路面落葉集中與集塵箱收集效率",
+          "搭載藍牙無線遙控操作介面與緊急停止（E-Stop）安全防護機制"
+        ]
+      },
+      {
+        title: "長照型居家夾娃娃機",
+        cat: "robot",
+        catLabel: "創客機器人與發明展",
+        icon: "🕹️",
+        desc: "結合趣味操作與認知復健訓練的高齡者手眼協調輔助互動裝置。",
+        bullets: [
+          "以 Makeblock MakeX 結構件與 NovaPi 控制器作為核心控制平台",
+          "配置觸控感測器、X/Y 軸精密直流馬達與互動狀態顯示模組",
+          "透過漸進式抓取任務訓練長輩專注力、反應速度與手部精細動作"
+        ]
+      },
+      {
+        title: "多樓層條碼庫存與 POS 銷售管理系統",
+        cat: "web",
+        catLabel: "網頁與資訊系統",
+        icon: "🏪",
+        desc: "支援 1 樓與 2 樓分層庫存追蹤與即時銷售統計的輕量級 POS 系統。",
+        bullets: [
+          "支援 1 樓門市與 2 樓倉儲分層庫存管理，自動計算調撥與安全存量",
+          "透過 PHP 與 Google Apps Script 串接雲端試算表進行即時資料同步",
+          "整合條碼掃描快速結帳、自動找零計算與每日營業額報表匯出"
+        ]
+      },
+      {
+        title: "AI 空氣品質 PM2.5 預測與智慧學習平台",
+        cat: "web",
+        catLabel: "網頁與資訊系統",
+        icon: "📊",
+        desc: "結合機器學習演算法與環境資料視覺化的互動式空品預測網頁系統。",
+        bullets: [
+          "以 PHP 與 JavaScript 實作 KNN（K-近鄰）機器學習演算法",
+          "支援特徵標準化、動態調整 K 值參數，並即時計算 MAE 與 RMSE 模型誤差",
+          "提供未來 PM2.5 濃度趨勢預測與視覺化健康防護等級建議"
+        ]
+      },
+      {
+        title: "AI 輔助 OCR 無線電通聯日誌數位化工具",
+        cat: "web",
+        catLabel: "網頁與資訊系統",
+        icon: "📝",
+        desc: "解決手寫業餘無線電 QSO 通聯紀錄整理耗時痛點的自動化數位工具。",
+        bullets: [
+          "運用 AI 光學字元辨識（OCR）自動解析手寫呼號、日期、頻段、模式與訊號報告",
+          "透過 Google Apps Script 一鍵同步至雲端試算表與 QRZ.com 標準日誌格式",
+          "大幅縮短野外架台通聯後的資料建檔與 QSL 卡片核對時間"
+        ]
+      },
+      {
+        title: "AI 自動撿羽球機",
+        cat: "robot",
+        catLabel: "創客機器人與發明展",
+        icon: "🏸",
+        desc: "綠點子國際發明暨設計競賽與 TAIROA 參賽作品，專為羽球場設計的自動拾球機。",
+        bullets: [
+          "榮獲「綠點子國際發明暨設計競賽」與「TAIROA 台灣智慧自動化與機器人協會」競賽肯定",
+          "結合視覺辨識定位場地散落羽球並規劃高效率巡航拾取路徑",
+          "有效降低訓練過程中反覆彎腰撿球的時間與體力消耗"
+        ]
+      },
+      {
+        title: "桌球撿球與收納機器人",
+        cat: "robot",
+        catLabel: "創客機器人與發明展",
+        icon: "🏓",
+        desc: "針對桌球多球訓練開發的快速滾輪收集與集中收納機器人。",
+        bullets: [
+          "採用特製彈性滾輪機構，能快速將地面散落桌球捲入大容量儲球籃",
+          "輕量化與模組化車體設計，方便教練與選手單人操作移動與倒球",
+          "大幅減輕多球訓練時的彎腰負擔，提升訓練節奏與效率"
+        ]
+      },
+      {
+        title: "業餘無線電野戰架台與緊急通訊實務 BV7SV",
+        cat: "radio",
+        catLabel: "救護與無線電通訊",
+        icon: "📡",
+        desc: "結合野外架台通聯、國道資訊守聽與 EMT-1 緊急救護應變的跨域實務。",
+        bullets: [
+          "熟練操作 ICOM IC-7410 與 IC-52 PLUS 進行 HF / VHF / UHF 多頻段通聯",
+          "執行日常國道即時路況資訊守聽與野外無市電環境天線架設測試",
+          "結合 EMT-1 初級救護技術員專業，建立災害斷網時的緊急通訊備援應變能力"
+        ]
+      }
+    ];
+
+    const projectsContainer = document.getElementById("projects-container");
+
+    function renderProjects(filter = "all") {
+      projectsContainer.innerHTML = "";
+      const list = filter === "all"
+        ? projectsData
+        : projectsData.filter(item => item.cat === filter);
+
+      list.forEach(item => {
+        const originalIndex = projectsData.indexOf(item);
+        const card = document.createElement("div");
+        card.className = "theme-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1.5 hover:border-sky-400/60";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-accent">${item.catLabel}</span>
+              <span class="text-2xl">${item.icon}</span>
+            </div>
+            <h3 class="text-lg font-bold text-main mb-2.5 leading-snug">${item.title}</h3>
+            <p class="text-muted text-sm leading-relaxed mb-5">${item.desc}</p>
+          </div>
+          <button onclick="openProjectModal(${originalIndex})" class="theme-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+            <span>🔍 檢視技術架構</span>
+          </button>
+        `;
+        projectsContainer.appendChild(card);
+      });
+    }
+    renderProjects("all");
+
+    // 篩選按鈕事件
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("theme-btn-primary");
+          b.classList.add("theme-btn");
+        });
+        btn.classList.remove("theme-btn");
+        btn.classList.add("theme-btn-primary");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal 彈窗控制
+    const modal = document.getElementById("project-modal");
+    window.openProjectModal = function(index) {
+      const p = projectsData[index];
+      document.getElementById("modal-cat").textContent = `${p.icon} ${p.catLabel}`;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-desc").textContent = p.desc;
+      document.getElementById("modal-bullets").innerHTML = p.bullets
+        .map(bullet => `<li>${bullet}</li>`)
+        .join("");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // ==========================================
+    // 5. 全螢幕簡報模式 (Slide Mode - 5 頁重點簡報)
+    // ==========================================
+    const slidesData = [
+      {
+        badge: "SLIDE 01 / OVERVIEW",
+        title: "👋 大家好，我是黃寓琮 (BV7SV)",
+        points: [
+          "🎓 就讀學系：正修科技大學 資訊管理系",
+          "🛠️ 校內職務：智慧創客中心管理人員 / 大學交通服務隊哨手",
+          "💻 軟體專長：前後端網頁系統開發、雲端無伺服器（GAS）架構",
+          "🤖 跨域認證：創客機器人實作、EMT-1 救護技術員、業餘無線電執照"
+        ]
+      },
+      {
+        badge: "SLIDE 02 / SOFTWARE & CLOUD",
+        title: "🌐 軟體與全端資訊系統實績",
+        points: [
+          "📦 智慧創客中心器材借用與維修管理系統（PHP / MySQL / GAS 雙軌架構）",
+          "🏪 多樓層條碼庫存與 POS 銷售管理系統（1F 門市 / 2F 倉儲即時同步）",
+          "📊 AI 空氣品質 PM2.5 預測與智慧學習平台（KNN 演算法 & MAE/RMSE 評估）",
+          "📝 AI 輔助 OCR 無線電通聯日誌數位化工具（QSO 紀錄自動辨識與雲端同步）"
+        ]
+      },
+      {
+        badge: "SLIDE 03 / MAKER & ROBOTICS",
+        title: "🤖 創客硬體與發明競賽作品",
+        points: [
+          "🍂 校園自動掃落葉機器人（畢業專題：鋁合金骨架 + 麥克納姆輪全向底盤）",
+          "🕹️ 長照型居家夾娃娃機（Makeblock MakeX + NovaPi 高齡認知復健訓練）",
+          "🏸 AI 自動撿羽球機（綠點子國際發明暨設計競賽 & TAIROA 參賽肯定）",
+          "🏓 桌球撿球與收納機器人（彈性滾輪高速收球，減輕多球訓練彎腰負擔）"
+        ]
+      },
+      {
+        badge: "SLIDE 04 / PUBLIC SAFETY & RADIO",
+        title: "🚑 公共安全服務與業餘無線電 (BV7SV)",
+        points: [
+          "🩺 持有初級救護技術員（EMT-1）專業證照，具備第一線緊急傷病處置能力",
+          "🚒 擔任高雄市義消，參與災害防救訓練與緊急應變支援勤務",
+          "📡 業餘無線電操作員（呼號 BV7SV），熟悉 ICOM IC-7410 / IC-52 PLUS 野戰架台",
+          "🚦 擔任大學交通服務隊哨手，風雨無阻守護校園師生通行安全"
+        ]
+      },
+      {
+        badge: "SLIDE 05 / FUTURE VISION",
+        title: "🎯 未來展望與跨域整合目標",
+        points: [
+          "🔗 持續深化「軟體資訊系統 × 硬體機電控制 × AI 應用」的跨域整合實力",
+          "🏭 結合自動化設備維護與資訊管理專長，積極投入科技與半導體產業實習",
+          "🤝 歡迎各位老師與同學交流網頁開發、創客機器人或業餘無線電通訊！",
+          "🙏 謝謝大家的聆聽！"
+        ]
+      }
+    ];
+
+    let currentSlideIdx = 0;
+    const slideBodyEl = document.getElementById("slide-body");
+    const slideCounterEl = document.getElementById("slide-counter");
+
+    function renderSlide() {
+      const s = slidesData[currentSlideIdx];
+      slideBodyEl.innerHTML = `
+        <div class="inline-block px-3.5 py-1 rounded-full text-xs font-mono font-bold text-emerald-accent bg-emerald-500/15 border border-emerald-400/30 w-fit mb-4">
+          ${s.badge}
+        </div>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-accent mb-6 sm:mb-8 leading-tight">
+          ${s.title}
+        </h2>
+        <ul class="space-y-4 sm:space-y-6 text-base sm:text-xl lg:text-2xl font-medium text-main">
+          ${s.points.map(pt => `
+            <li class="theme-card rounded-2xl p-4 sm:p-5 leading-relaxed">
+              ${pt}
+            </li>
+          `).join("")}
+        </ul>
+      `;
+      slideCounterEl.textContent = `${currentSlideIdx + 1} / ${slidesData.length}`;
+    }
+
+    document.getElementById("slide-toggle").addEventListener("click", () => {
+      document.body.classList.add("presentation-mode");
+      currentSlideIdx = 0;
+      renderSlide();
+    });
+
+    document.getElementById("exit-slide").addEventListener("click", () => {
+      document.body.classList.remove("presentation-mode");
+    });
+
+    document.getElementById("next-slide").addEventListener("click", () => {
+      if (currentSlideIdx < slidesData.length - 1) {
+        currentSlideIdx++;
+        renderSlide();
+      }
+    });
+
+    document.getElementById("prev-slide").addEventListener("click", () => {
+      if (currentSlideIdx > 0) {
+        currentSlideIdx--;
+        renderSlide();
+      }
+    });
+
+    // 鍵盤快捷鍵控制簡報與 Modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!modal.classList.contains("hidden")) {
+          closeModal();
+        } else if (!qslModal.classList.contains("hidden")) {
+          qslModal.classList.add("hidden");
+          qslModal.classList.remove("flex");
+        } else if (document.body.classList.contains("presentation-mode")) {
+          document.body.classList.remove("presentation-mode");
+        }
+        return;
+      }
+
+      if (!document.body.classList.contains("presentation-mode")) return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        if (currentSlideIdx < slidesData.length - 1) {
+          currentSlideIdx++;
+          renderSlide();
+        }
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (currentSlideIdx > 0) {
+          currentSlideIdx--;
+          renderSlide();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
